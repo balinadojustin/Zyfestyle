@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Palette: change the RGB values here to restyle the whole site. */
+:root {
+  --bg: 247 243 232;     /* cream */
+  --card: 255 253 247;
+  --ink: 40 51 41;
+  --muted: 110 118 104;
+  --line: 229 222 204;   /* soft beige */
+  --brand: 63 107 70;    /* forest */
+  --onbrand: 255 253 247;
+  --soft: 226 235 216;   /* sage */
+  --danger: 178 70 62;
+  --warn: 184 124 33;
+}
+.dark {
+  --bg: 22 29 23;
+  --card: 31 40 32;
+  --ink: 236 238 227;
+  --muted: 160 170 154;
+  --line: 55 68 56;
+  --brand: 154 194 139;
+  --onbrand: 22 35 24;
+  --soft: 47 63 48;
+  --danger: 236 138 128;
+  --warn: 226 178 92;
+  color-scheme: dark;
+}
+
+/* Accent choices (Settings). */
+[data-accent='sage'] { --brand: 100 128 88; --soft: 231 236 219; }
+[data-accent='blush'] { --brand: 160 82 100; --soft: 244 226 226; }
+.dark[data-accent='sage'] { --brand: 176 199 158; --soft: 52 62 48; }
+.dark[data-accent='blush'] { --brand: 232 165 180; --soft: 70 46 52; }
+.hero { background: linear-gradient(135deg, rgb(var(--brand)), rgb(var(--brand) / .82)); color: rgb(var(--onbrand)); }
+
+body { @apply bg-bg text-ink font-sans antialiased; }
+h1, h2, h3 { @apply font-display; }
+
+@layer components {
+  .card { @apply rounded-3xl border border-line bg-card p-4 shadow-sm sm:p-5; }
+  .btn { @apply inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-brand px-4 text-sm font-bold text-onbrand transition active:scale-95 disabled:opacity-50; }
+  .btn-soft { @apply bg-soft text-ink; }
+  .btn-danger { @apply bg-danger text-card; }
+  .input { @apply w-full min-h-[42px] rounded-xl border border-line bg-bg px-3 py-2 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
+  .chip { @apply inline-flex items-center rounded-full bg-soft px-2.5 py-0.5 text-xs font-bold; }
+  .icon-btn { @apply inline-grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted hover:bg-soft hover:text-ink; }
+}
+
+.fade-in { animation: fade .25s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px) } }
+.spin-clover { animation: spin 1.6s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
